@@ -116,8 +116,8 @@ export const Footer: React.FC = () => {
           </p>
           <p>
             {lang === 'bn'
-              ? 'অস্থায়ী ব্র্যান্ড নাম ও ডেমো তথ্য কনফিগারেশন থেকে সহজেই পরিবর্তনযোগ্য।'
-              : 'Temporary brand name & demo placeholders can be updated easily from brand config.'}
+              ? 'ওয়েবসাইট, ভিডিও অ্যাড এবং পূর্ণাঙ্গ ডিজিটাল ও অ্যাড সলিউশন।'
+              : 'Websites, video ads, and complete digital & advertising solutions.'}
           </p>
         </div>
       </div>

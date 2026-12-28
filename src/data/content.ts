@@ -23,28 +23,28 @@ export const NAV_ITEMS: Array<{ path: string; label: LocalizedText }> = [
 export const PAGE_META: Record<string, PageMeta> = {
   home: {
     title: {
-      bn: 'ডিজিটাল গ্রোথ স্টুডিও | পূর্ণাঙ্গ ডিজিটাল মার্কেটিং ও ব্র্যান্ডিং এজেন্সি',
-      en: 'Digital Growth Studio | Full-Service Digital Marketing & Branding Agency',
+      bn: 'ABM Infotech | ওয়েবসাইট, ভিডিও অ্যাড ও পূর্ণাঙ্গ ডিজিটাল সলিউশন',
+      en: 'ABM Infotech | Websites, Video Ads & All Digital Solutions',
     },
     description: {
-      bn: 'ছোট ও মাঝারি ব্যবসা, ই-কমার্স, রেস্টুরেন্ট, শিক্ষা প্রতিষ্ঠান, ব্যক্তিগত ব্র্যান্ড এবং স্টার্টআপের জন্য এক জায়গায় ডিজিটাল মার্কেটিং, ব্র্যান্ডিং, ওয়েবসাইট ও কনটেন্ট সমাধান।',
-      en: 'All-in-one digital marketing, branding, web development, and content solutions for SMBs, e-commerce, restaurants, educational institutes, personal brands, and startups.',
+      bn: 'ABM Infotech-এ ওয়েবসাইট তৈরি, ভিডিও অ্যাড, Facebook/Instagram/YouTube/Google বিজ্ঞাপন, ব্র্যান্ডিং এবং সব ধরনের ডিজিটাল ও অ্যাড সলিউশন এক জায়গায় পান।',
+      en: 'ABM Infotech provides complete digital services including website development, video ads, paid ad solutions, branding, SEO, and content marketing.',
     },
   },
   services: {
     title: {
-      bn: 'আমাদের সেবাসমূহ | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'Our Services | Digital Growth Studio',
+      bn: 'আমাদের সেবাসমূহ | ABM Infotech',
+      en: 'Our Services | ABM Infotech',
     },
     description: {
-      bn: 'বিজ্ঞাপন পরিচালনা, ক্রিয়েটিভ ডিজাইন, সোশ্যাল মিডিয়া, ব্র্যান্ডিং, ওয়েবসাইট, SEO, ভিডিও এডিটিং এবং মার্কেটিং পরামর্শ—এক জায়গায় সব ডিজিটাল সেবা।',
-      en: 'Explore our 9 core digital services including paid ads, creative design, social media management, branding, websites, SEO, video editing, and strategy.',
+      bn: 'বিজ্ঞাপন পরিচালনা, ভিডিও অ্যাড, ক্রিয়েটিভ ডিজাইন, সোশ্যাল মিডিয়া, ব্র্যান্ডিং, ওয়েবসাইট, SEO এবং মার্কেটিং পরামর্শ—এক জায়গায় সব ডিজিটাল সেবা।',
+      en: 'Explore our 9 core digital services including paid ads, video ads, creative design, social media management, branding, websites, SEO, and strategy.',
     },
   },
   portfolio: {
     title: {
-      bn: 'আমাদের কাজ (নমুনা পোর্টফোলিও) | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'Sample Portfolio | Digital Growth Studio',
+      bn: 'আমাদের কাজ (নমুনা পোর্টফোলিও) | ABM Infotech',
+      en: 'Sample Portfolio | ABM Infotech',
     },
     description: {
       bn: 'বিভিন্ন ব্যবসার জন্য আমাদের কাজের ধরন ও নমুনা প্রজেক্ট কাঠামো দেখুন। প্রতিটি প্রজেক্ট স্বচ্ছভাবে নমুনা হিসেবে চিহ্নিত।',
@@ -53,8 +53,8 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   process: {
     title: {
-      bn: 'আমাদের কাজের প্রক্রিয়া | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'Our Process | Digital Growth Studio',
+      bn: 'আমাদের কাজের প্রক্রিয়া | ABM Infotech',
+      en: 'Our Process | ABM Infotech',
     },
     description: {
       bn: 'আলোচনা থেকে পরিকল্পনা, তৈরি, চালু এবং পরিমাপ ও উন্নতি—আমাদের স্বচ্ছ ৫ ধাপের কাজের প্রক্রিয়া জানুন।',
@@ -63,8 +63,8 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   packages: {
     title: {
-      bn: 'প্যাকেজ ও কোটেশন | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'Packages & Quotes | Digital Growth Studio',
+      bn: 'প্যাকেজ ও কোটেশন | ABM Infotech',
+      en: 'Packages & Quotes | ABM Infotech',
     },
     description: {
       bn: 'Starter, Growth এবং Custom প্যাকেজ—আপনার ব্যবসার প্রয়োজন অনুযায়ী সঠিক ডিজিটাল পরিকল্পনা ও কোটেশন নিন।',
@@ -73,18 +73,18 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   about: {
     title: {
-      bn: 'আমাদের সম্পর্কে | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'About Us | Digital Growth Studio',
+      bn: 'আমাদের সম্পর্কে | ABM Infotech',
+      en: 'About Us | ABM Infotech',
     },
     description: {
-      bn: 'ডিজিটাল গ্রোথ স্টুডিওর টিম, কাজের মানদণ্ড এবং গ্রাহকের সঙ্গে দীর্ঘমেয়াদী অংশীদারিত্বের পদ্ধতি জানুন।',
-      en: 'Meet the philosophy, quality standards, and collaborative working style behind Digital Growth Studio.',
+      bn: 'ABM Infotech-এর টিম, কাজের মানদণ্ড এবং গ্রাহকের সঙ্গে দীর্ঘমেয়াদী অংশীদারিত্বের পদ্ধতি জানুন।',
+      en: 'Meet the philosophy, quality standards, and collaborative working style behind ABM Infotech.',
     },
   },
   faq: {
     title: {
-      bn: 'সাধারণ প্রশ্নাবলি (FAQ) | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'Frequently Asked Questions | Digital Growth Studio',
+      bn: 'সাধারণ প্রশ্নাবলি (FAQ) | ABM Infotech',
+      en: 'Frequently Asked Questions | ABM Infotech',
     },
     description: {
       bn: 'কাজ শুরু করার প্রক্রিয়া, সময়, বাজেট, বিজ্ঞাপন খরচ এবং মাসিক রিপোর্টিং সম্পর্কে সাধারণ প্রশ্নের উত্তর।',
@@ -93,8 +93,8 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   contact: {
     title: {
-      bn: 'যোগাযোগ ও ফ্রি কনসালটেশন | ডিজিটাল গ্রোথ স্টুডিও',
-      en: 'Contact & Free Consultation | Digital Growth Studio',
+      bn: 'যোগাযোগ ও ফ্রি কনসালটেশন | ABM Infotech',
+      en: 'Contact & Free Consultation | ABM Infotech',
     },
     description: {
       bn: 'আপনার ব্যবসার ডিজিটাল পরিকল্পনা নিয়ে আলোচনা করতে ফর্ম পূরণ করুন অথবা সরাসরি WhatsApp-এ যোগাযোগ করুন।',
@@ -130,8 +130,8 @@ export const HERO_CONTENT = {
     en: 'Clear Strategy & Craft',
   },
   subtitle: {
-    bn: 'বিজ্ঞাপন পরিচালনা, ক্রিয়েটিভ ডিজাইন, ব্র্যান্ডিং, ওয়েবসাইট, SEO এবং কনটেন্ট—আপনার ব্র্যান্ডের সব ডিজিটাল চাহিদা এক টিমের মাধ্যমে সুশৃঙ্খলভাবে পরিচালনা করুন।',
-    en: 'From paid ads and creative production to branding, websites, SEO, and strategy—manage your entire digital presence with one reliable team.',
+    bn: 'ওয়েবসাইট তৈরি, ভিডিও অ্যাড, Facebook/Instagram/YouTube/Google বিজ্ঞাপন, ব্র্যান্ডিং ও কনটেন্ট—ABM Infotech-এ এক জায়গায় পান সব ধরনের ডিজিটাল ও অ্যাড সলিউশন।',
+    en: 'Websites, video ads, complete paid ad solutions, branding, SEO, and content—manage all your digital needs with ABM Infotech under one roof.',
   },
   trustPoints: [
     {
@@ -852,8 +852,8 @@ export const ABOUT_CONTENT = {
     en: 'Practical Strategy, Clean Execution, and Long-Term Trust',
   },
   introDesc: {
-    bn: 'ডিজিটাল গ্রোথ স্টুডিও গড়ে উঠেছে একটি সহজ ভাবনা থেকে—ব্যবসাগুলোর যেন আলাদা আলাদা জায়গায় না ঘুরে এক নির্ভরযোগ্য টিমের কাছ থেকে মানসম্মত ডিজিটাল সেবা পায়। আমরা অতিরঞ্জিত প্রচারণার বদলে স্পষ্ট যোগাযোগ, সময়নিষ্ঠা এবং তথ্যভিত্তিক কাজে বিশ্বাস করি।',
-    en: 'Digital Growth Studio was built around a simple idea: businesses deserve one dependable team for their digital needs without juggling disconnected vendors. We value clear communication, craft, and data-informed decisions over hype.',
+    bn: 'ABM Infotech গড়ে উঠেছে একটি সহজ ভাবনা থেকে—ব্যবসাগুলোর যেন ওয়েবসাইট, ভিডিও অ্যাড ও সব ধরনের অ্যাড সলিউশনের জন্য আলাদা আলাদা জায়গায় না ঘুরে এক নির্ভরযোগ্য টিমের কাছ থেকে মানসম্মত ডিজিটাল সেবা পায়। আমরা অতিরঞ্জিত প্রচারণার বদলে স্পষ্ট যোগাযোগ, সময়নিষ্ঠা এবং তথ্যভিত্তিক কাজে বিশ্বাস করি।',
+    en: 'ABM Infotech was built around a simple idea: businesses deserve one dependable team for websites, video ads, and complete digital ad solutions without juggling disconnected vendors. We value clear communication, craft, and data-informed decisions over hype.',
   },
   values: [
     {

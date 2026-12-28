@@ -1,7 +1,7 @@
-# ডিজিটাল গ্রোথ স্টুডিও (Digital Growth Studio)
+# ABM Infotech
 
-একটি আধুনিক, প্রিমিয়াম এবং দ্বিভাষিক (বাংলা ও ইংরেজি) ডিজিটাল এজেন্সি ওয়েবসাইট।
-A modern, responsive, bilingual (Bengali primary + English toggle) digital agency website built with React, TypeScript, Vite, and Tailwind CSS.
+ওয়েবসাইট তৈরি, ভিডিও অ্যাড এবং সব ধরনের ডিজিটাল ও অ্যাড সলিউশনের জন্য আধুনিক, প্রিমিয়াম এবং দ্বিভাষিক (বাংলা ও ইংরেজি) এজেন্সি ওয়েবসাইট।
+A modern, responsive, bilingual (Bengali primary + English toggle) digital agency website for **ABM Infotech** built with React, TypeScript, Vite, and Tailwind CSS.
 
 ## দ্রুত শুরু (Quick Start)
 

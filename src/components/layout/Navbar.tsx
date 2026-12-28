@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
               {BRAND_CONFIG.name[lang]}
             </span>
             <span className="hidden text-[11px] font-medium text-slate-400 sm:block">
-              {lang === 'bn' ? 'ডিজিটাল মার্কেটিং ও ব্র্যান্ডিং এজেন্সি' : 'Digital Marketing & Branding'}
+              {lang === 'bn' ? 'ওয়েবসাইট, ভিডিও অ্যাড ও সব ডিজিটাল সলিউশন' : 'All Digital Services & Ad Solutions'}
             </span>
           </div>
         </Link>

@@ -6,20 +6,20 @@
 
 export const BRAND_CONFIG = {
   name: {
-    bn: 'ডিজিটাল গ্রোথ স্টুডিও',
-    en: 'Digital Growth Studio',
+    bn: 'ABM Infotech',
+    en: 'ABM Infotech',
   },
   shortName: {
-    bn: 'ডিজিটাল গ্রোথ',
-    en: 'DGS',
+    bn: 'ABM Infotech',
+    en: 'ABM Infotech',
   },
   tagline: {
-    bn: 'এক জায়গায় আপনার ব্যবসার পূর্ণাঙ্গ ডিজিটাল সমাধান',
-    en: 'Your Complete Digital Growth Partner Under One Roof',
+    bn: 'ওয়েবসাইট, ভিডিও অ্যাড এবং সব ধরনের ডিজিটাল ও অ্যাড সলিউশন এক জায়গায়',
+    en: 'Complete Digital Services: Websites, Video Ads & Full Ad Solutions',
   },
   contact: {
     // Replace with real business contact info before going live
-    email: 'hello@digitalgrowthstudio.example',
+    email: 'hello@abminfotech.example',
     phoneDisplay: {
       bn: '+৮৮০ ১XXX-XXXXXX (ডেমো)',
       en: '+880 1XXX-XXXXXX (Demo)',
@@ -27,8 +27,8 @@ export const BRAND_CONFIG = {
     // International format without '+' or spaces for wa.me links (replace with real number)
     whatsappNumber: '8801700000000',
     whatsappDefaultMessage: {
-      bn: 'আসসালামু আলাইকুম, আমি ডিজিটাল গ্রোথ স্টুডিও থেকে একটি ফ্রি কনসালটেশন নিতে চাই।',
-      en: 'Hello, I would like to book a free consultation with Digital Growth Studio.',
+      bn: 'আসসালামু আলাইকুম, আমি ABM Infotech থেকে একটি ফ্রি কনসালটেশন নিতে চাই।',
+      en: 'Hello, I would like to book a free consultation with ABM Infotech.',
     },
     location: {
       bn: 'ঢাকা, বাংলাদেশ (অনলাইন ও অফলাইন সেবা)',
