@@ -175,28 +175,48 @@ export const HERO_CONTENT = {
   ],
 };
 
-export const TARGET_AUDIENCES: Array<{ label: LocalizedText; desc: LocalizedText }> = [
+export const TARGET_AUDIENCES: Array<{
+  slug: string;
+  demoPath: string;
+  label: LocalizedText;
+  desc: LocalizedText;
+}> = [
   {
+    slug: 'smb',
+    demoPath: '/demo/smb',
     label: { bn: 'ছোট ও মাঝারি ব্যবসা', en: 'Small & Medium Businesses' },
     desc: { bn: 'নিয়মিত ক্রেতা ও স্থানীয় পরিচিতি বাড়াতে', en: 'Build steady local & online reach' },
   },
   {
+    slug: 'ecommerce',
+    demoPath: '/demo/ecommerce',
     label: { bn: 'ই-কমার্স ব্র্যান্ড', en: 'E-Commerce Brands' },
     desc: { bn: 'পণ্য উপস্থাপন, বিজ্ঞাপন ও ল্যান্ডিং পেজে', en: 'Product creatives, ads & conversion pages' },
   },
   {
+    slug: 'restaurant',
+    demoPath: '/demo/restaurant',
     label: { bn: 'রেস্টুরেন্ট ও ক্যাফে', en: 'Restaurants & Cafes' },
     desc: { bn: 'রিলস, ফুড কনটেন্ট ও লোকেশনভিত্তিক প্রচারণায়', en: 'Reels, food visuals & local reach' },
   },
   {
+    slug: 'education',
+    demoPath: '/demo/education',
     label: { bn: 'শিক্ষা প্রতিষ্ঠান', en: 'Educational Institutes' },
-    desc: { bn: 'ভর্তি প্রচারণা, ওয়েবসাইট ও আস্থা তৈরিতে', en: 'Admission campaigns, websites & trust' },
+    desc: {
+      bn: 'মাদ্রাসা, স্কুল ও কোচিং ম্যানেজমেন্ট এবং ভর্তি প্রচারণায়',
+      en: 'Madrasa, school & coaching management + admissions',
+    },
   },
   {
+    slug: 'personal-brand',
+    demoPath: '/demo/personal-brand',
     label: { bn: 'ব্যক্তিগত ব্র্যান্ড', en: 'Personal Brands' },
-    desc: { bn: 'কনটেন্ট পরিকল্পনা, ভিডিও ও পরিচিতি গড়ে তুলতে', en: 'Content systems, video & authority' },
+    desc: { bn: 'পোর্টফোলিও ওয়েবসাইট, ভিডিও ও পরিচিতি গড়ে তুলতে', en: 'Portfolio websites, video & authority' },
   },
   {
+    slug: 'startup',
+    demoPath: '/demo/startup',
     label: { bn: 'স্টার্টআপ', en: 'Startups' },
     desc: { bn: 'দ্রুত ব্র্যান্ড পরিচিতি ও প্রোডাক্ট লঞ্চ করতে', en: 'Fast brand identity & go-to-market launch' },
   },

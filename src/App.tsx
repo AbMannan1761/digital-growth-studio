@@ -4,6 +4,12 @@ import { Layout } from './components/layout/Layout';
 import { LanguageProvider } from './context/LanguageContext';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { EcommerceDemoPage } from './pages/demos/EcommerceDemoPage';
+import { EducationDemoPage } from './pages/demos/EducationDemoPage';
+import { PersonalBrandDemoPage } from './pages/demos/PersonalBrandDemoPage';
+import { RestaurantDemoPage } from './pages/demos/RestaurantDemoPage';
+import { SmbDemoPage } from './pages/demos/SmbDemoPage';
+import { StartupDemoPage } from './pages/demos/StartupDemoPage';
 import { FaqPage } from './pages/FaqPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -39,6 +45,15 @@ export function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/contact" element={<ContactPage />} />
+
+            {/* Interactive Industry Demo Landing Pages */}
+            <Route path="/demo/smb" element={<SmbDemoPage />} />
+            <Route path="/demo/ecommerce" element={<EcommerceDemoPage />} />
+            <Route path="/demo/restaurant" element={<RestaurantDemoPage />} />
+            <Route path="/demo/education" element={<EducationDemoPage />} />
+            <Route path="/demo/personal-brand" element={<PersonalBrandDemoPage />} />
+            <Route path="/demo/startup" element={<StartupDemoPage />} />
+
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Layout>
