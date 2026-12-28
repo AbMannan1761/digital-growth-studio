@@ -26,10 +26,10 @@ export const Accordion: React.FC<AccordionProps> = ({ items, defaultOpenId }) =>
         return (
           <div
             key={item.id}
-            className={`rounded-2xl border transition-colors duration-200 ${
+            className={`rounded-2xl border transition-all duration-200 ${
               isOpen
-                ? 'border-blue-500/45 bg-[#11182c]/95'
-                : 'border-slate-800/90 bg-[#0b1120]/80 hover:border-slate-700'
+                ? 'border-emerald-300 bg-white shadow-md shadow-emerald-900/5'
+                : 'border-slate-200 bg-white hover:border-slate-300'
             }`}
           >
             <h3>
@@ -42,16 +42,18 @@ export const Accordion: React.FC<AccordionProps> = ({ items, defaultOpenId }) =>
                 className="flex w-full items-center justify-between gap-4 px-5 py-4.5 text-left sm:px-6 sm:py-5 cursor-pointer"
               >
                 <div className="space-y-1">
-                  <span className="inline-block text-xs font-medium text-sky-400">
+                  <span className="inline-block text-xs font-semibold text-emerald-600">
                     {t(item.category)}
                   </span>
-                  <span className="block text-base font-semibold text-white sm:text-lg leading-snug">
+                  <span className="block text-base font-bold text-slate-900 sm:text-lg leading-snug">
                     {t(item.question)}
                   </span>
                 </div>
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/70 text-slate-300 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 border-blue-500/50 text-sky-300' : ''
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 ${
+                    isOpen
+                      ? 'rotate-180 border-emerald-300 bg-emerald-50 text-emerald-600'
+                      : 'border-slate-200 bg-slate-50 text-slate-500'
                   }`}
                 >
                   <ChevronDown className="h-5 w-5" aria-hidden="true" />
@@ -65,7 +67,7 @@ export const Accordion: React.FC<AccordionProps> = ({ items, defaultOpenId }) =>
               hidden={!isOpen}
               className="px-5 pb-5 sm:px-6 sm:pb-6"
             >
-              <p className="border-t border-slate-800/80 pt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+              <p className="border-t border-slate-100 pt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
                 {t(item.answer)}
               </p>
             </div>

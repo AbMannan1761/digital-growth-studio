@@ -3,39 +3,50 @@ import { Building2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { TARGET_AUDIENCES } from '../../data/content';
 
+const BADGE_COLORS = [
+  'bg-amber-100 text-amber-600',
+  'bg-emerald-100 text-emerald-600',
+  'bg-rose-100 text-rose-600',
+  'bg-sky-100 text-sky-600',
+  'bg-violet-100 text-violet-600',
+  'bg-teal-100 text-teal-600',
+];
+
 export const AudienceStrip: React.FC = () => {
   const { lang, t } = useLanguage();
 
   return (
     <section
       aria-label={lang === 'bn' ? 'আমরা কাদের জন্য কাজ করি' : 'Who we work with'}
-      className="border-y border-slate-800/80 bg-[#080d1b]/70 py-12 sm:py-14"
+      className="bg-white py-10 sm:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-sky-400 uppercase">
-              {lang === 'bn' ? 'লক্ষ্য গ্রাহক' : 'Who We Serve'}
-            </p>
-            <h2 className="mt-1 text-xl font-bold text-white sm:text-2xl">
-              {lang === 'bn'
-                ? 'যেসব ব্যবসা ও ব্র্যান্ডের জন্য আমাদের ডিজিটাল সেবা তৈরি'
-                : 'Built for Growing Businesses & Modern Brands'}
-            </h2>
-          </div>
+        <div className="mb-7 text-center">
+          <p className="text-xs font-bold tracking-wider text-emerald-600 uppercase">
+            {lang === 'bn' ? 'লক্ষ্য গ্রাহক' : 'Who We Serve'}
+          </p>
+          <h2 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">
+            {lang === 'bn'
+              ? 'যেসব ব্যবসা ও ব্র্যান্ডের জন্য আমাদের ডিজিটাল সেবা তৈরি'
+              : 'Built for Growing Businesses & Modern Brands'}
+          </h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {TARGET_AUDIENCES.map((item, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-slate-800/90 bg-[#0d1529]/80 p-4 transition-colors hover:border-blue-500/40"
+              className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-md"
             >
-              <div className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/15 text-sky-400">
-                <Building2 className="h-4 w-4" aria-hidden="true" />
+              <div
+                className={`mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl ${
+                  BADGE_COLORS[idx % BADGE_COLORS.length]
+                }`}
+              >
+                <Building2 className="h-4.5 w-4.5" aria-hidden="true" />
               </div>
-              <h3 className="text-sm font-bold text-white">{t(item.label)}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">{t(item.desc)}</p>
+              <h3 className="text-sm font-bold text-slate-900">{t(item.label)}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">{t(item.desc)}</p>
             </div>
           ))}
         </div>

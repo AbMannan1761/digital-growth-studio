@@ -13,7 +13,7 @@ export const PackagesPage: React.FC = () => {
 
   return (
     <>
-      <section className="pt-14 pb-6 sm:pt-20">
+      <section className="hero-pastel-bg pt-14 pb-10 sm:pt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow={lang === 'bn' ? 'প্যাকেজ ও কোটেশন' : 'Packages & Quotes'}
@@ -33,20 +33,20 @@ export const PackagesPage: React.FC = () => {
 
       <PackagesPreview showViewAllButton={false} />
 
-      <section className="py-14 sm:py-18">
+      <section className="section-pastel-soft border-y border-slate-200/70 py-14 sm:py-18">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="glass-card rounded-3xl p-6 sm:p-8">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-sky-400">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
                 <Info className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h2 className="text-lg font-bold text-white sm:text-xl">
+                <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
                   {lang === 'bn'
                     ? 'বিজ্ঞাপন বাজেট ও এজেন্সি ফি কীভাবে হিসাব করা হয়?'
                     : 'How Are Ad Spend and Agency Fees Structured?'}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
                   {lang === 'bn'
                     ? 'আমাদের সার্ভিস ফি এবং Facebook, Instagram, YouTube বা Google-এ ব্যয় হওয়া বিজ্ঞাপন বাজেট সম্পূর্ণ আলাদা রাখা হয়। এতে আপনি প্রতি মাসে সরাসরি প্ল্যাটফর্মে কত টাকা খরচ হচ্ছে তা স্বচ্ছভাবে দেখতে পারবেন।'
                     : 'Our service fee and your platform media budget (Meta, Google, YouTube) are billed separately. You always retain full visibility and control over your ad accounts and spend.'}

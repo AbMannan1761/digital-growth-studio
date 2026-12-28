@@ -11,7 +11,7 @@ export const FaqPreview: React.FC = () => {
   const previewItems = FAQS.slice(0, 4);
 
   return (
-    <section className="border-t border-slate-800/80 bg-[#080d1b]/65 py-18 sm:py-24">
+    <section className="bg-white py-18 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={lang === 'bn' ? 'সাধারণ প্রশ্নাবলি' : 'FAQ'}

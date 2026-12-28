@@ -9,7 +9,7 @@ export const ReviewsSection: React.FC = () => {
   const { lang, t } = useLanguage();
 
   return (
-    <section className="py-18 sm:py-24">
+    <section className="section-pastel-soft border-y border-slate-200/70 py-18 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={lang === 'bn' ? 'রিভিউ সেকশন (ডেমো)' : 'Testimonials (Demo)'}
@@ -39,25 +39,25 @@ export const ReviewsSection: React.FC = () => {
           {REVIEWS.map((review) => (
             <article
               key={review.id}
-              className="glass-card flex flex-col justify-between rounded-2xl p-6"
+              className="glass-card glass-card-hover flex flex-col justify-between rounded-2xl p-6"
             >
               <div>
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-200">
+                  <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">
                     {t(COMMON_TEXT.demoReviewBadge)}
                   </span>
-                  <Quote className="h-5 w-5 text-blue-400/70" aria-hidden="true" />
+                  <Quote className="h-6 w-6 text-emerald-500" aria-hidden="true" />
                 </div>
 
-                <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
+                <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
                   {t(review.quote)}
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-slate-800/80 pt-4">
-                <p className="text-sm font-bold text-white">{t(review.author)}</p>
-                <p className="mt-0.5 text-xs text-slate-400">{t(review.role)}</p>
-                <span className="mt-2 inline-block rounded-md bg-blue-500/10 px-2.5 py-1 text-[11px] font-medium text-sky-300">
+              <div className="mt-6 border-t border-slate-100 pt-4">
+                <p className="text-sm font-bold text-slate-900">{t(review.author)}</p>
+                <p className="mt-0.5 text-xs text-slate-500">{t(review.role)}</p>
+                <span className="mt-2 inline-block rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
                   {t(review.serviceUsed)}
                 </span>
               </div>

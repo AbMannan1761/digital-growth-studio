@@ -9,6 +9,18 @@ import { useLanguage } from '../context/LanguageContext';
 import { COMMON_TEXT, PAGE_META, SERVICES } from '../data/content';
 import { usePageMeta } from '../hooks/usePageMeta';
 
+const ICON_BADGE_COLORS = [
+  'bg-amber-400 text-white shadow-amber-400/25',
+  'bg-emerald-500 text-white shadow-emerald-500/25',
+  'bg-violet-500 text-white shadow-violet-500/25',
+  'bg-pink-500 text-white shadow-pink-500/25',
+  'bg-orange-500 text-white shadow-orange-500/25',
+  'bg-sky-500 text-white shadow-sky-500/25',
+  'bg-indigo-500 text-white shadow-indigo-500/25',
+  'bg-teal-500 text-white shadow-teal-500/25',
+  'bg-rose-500 text-white shadow-rose-500/25',
+];
+
 export const ServicesPage: React.FC = () => {
   usePageMeta(PAGE_META.services);
   const { lang, t } = useLanguage();
@@ -25,7 +37,7 @@ export const ServicesPage: React.FC = () => {
 
   return (
     <>
-      <section className="pt-14 pb-10 sm:pt-20 sm:pb-14">
+      <section className="hero-pastel-bg pt-14 pb-12 sm:pt-20 sm:pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow={lang === 'bn' ? 'আমাদের সেবাসমূহ' : 'Our Services'}
@@ -43,7 +55,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="pb-16 sm:pb-24">
+      <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
           {SERVICES.map((service, index) => (
             <article
@@ -55,19 +67,23 @@ export const ServicesPage: React.FC = () => {
                 {/* Left overview */}
                 <div className="lg:col-span-5">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-600/20 to-violet-600/20 text-sky-300">
-                      <ServiceIcon name={service.icon} className="h-6 w-6" />
+                    <span
+                      className={`flex h-12 w-12 items-center justify-center rounded-full shadow-md ${
+                        ICON_BADGE_COLORS[index % ICON_BADGE_COLORS.length]
+                      }`}
+                    >
+                      <ServiceIcon name={service.icon} className="h-5 w-5" />
                     </span>
-                    <span className="text-xs font-semibold tracking-wider text-slate-400">
+                    <span className="text-xs font-bold tracking-wider text-slate-500">
                       {lang === 'bn' ? `সেবা ০${index + 1}` : `SERVICE 0${index + 1}`}
                     </span>
                   </div>
 
-                  <h2 className="mt-4 text-xl font-bold text-white sm:text-2xl leading-snug">
+                  <h2 className="mt-4 text-xl font-bold text-slate-900 sm:text-2xl leading-snug">
                     {t(service.title)}
                   </h2>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                     {t(service.fullDesc)}
                   </p>
 
@@ -84,16 +100,16 @@ export const ServicesPage: React.FC = () => {
 
                 {/* Right details */}
                 <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-                  <div className="rounded-2xl border border-slate-800/90 bg-[#080d1b]/90 p-5">
-                    <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-violet-300">
+                  <div className="rounded-2xl border border-violet-100 bg-violet-50/50 p-5">
+                    <div className="mb-3 flex items-center gap-2 text-sm font-bold text-violet-700">
                       <Users className="h-4 w-4" aria-hidden="true" />
                       <h3>{lang === 'bn' ? 'কার জন্য উপযোগী' : 'Who It Is For'}</h3>
                     </div>
                     <ul className="space-y-2.5">
                       {service.idealFor.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-300">
+                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
                           <span
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500"
                             aria-hidden="true"
                           />
                           <span>{t(item)}</span>
@@ -102,8 +118,8 @@ export const ServicesPage: React.FC = () => {
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-800/90 bg-[#080d1b]/90 p-5">
-                    <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-sky-300">
+                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5">
+                    <div className="mb-3 flex items-center gap-2 text-sm font-bold text-emerald-700">
                       <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                       <h3>
                         {lang === 'bn' ? 'কী ফল পাওয়া যেতে পারে' : 'Expected Outcomes'}
@@ -111,9 +127,9 @@ export const ServicesPage: React.FC = () => {
                     </div>
                     <ul className="space-y-2.5">
                       {service.expectedOutcomes.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-300">
+                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
                           <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-sky-400"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
                             aria-hidden="true"
                           />
                           <span>{t(item)}</span>

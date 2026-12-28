@@ -4,42 +4,57 @@
   --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Hind Siliguri", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Brand Palette - Easily customizable from one place */
-  --color-navy-950: #060913;
-  --color-navy-900: #0b1120;
-  --color-navy-850: #11182c;
-  --color-navy-800: #162038;
-  --color-navy-700: #223052;
-
+  /* Crisp White + Pastel Gradient Palette */
+  --color-surface-white: #ffffff;
+  --color-surface-soft: #f8fafc;
+  --color-accent-emerald: #10b981;
+  --color-accent-teal: #14b8a6;
   --color-accent-blue: #3b82f6;
-  --color-accent-sky: #38bdf8;
-  --color-accent-purple: #8b5cf6;
-  --color-accent-violet: #a855f7;
+  --color-accent-violet: #8b5cf6;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-navy-950);
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0f172a;
     scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-navy-950);
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.16), transparent),
-      radial-gradient(ellipse 60% 40% at 85% 15%, rgba(139, 92, 246, 0.12), transparent);
-    background-repeat: no-repeat;
+    background-color: #ffffff;
+    color: #0f172a;
     overflow-x: hidden;
   }
 
   :focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid #10b981;
     outline-offset: 2px;
   }
+}
+
+/* Crisp pastel hero gradient matching clean white-gradient aesthetic */
+.hero-pastel-bg {
+  background:
+    radial-gradient(ellipse 65% 75% at 10% 25%, rgba(153, 246, 228, 0.42), transparent 65%),
+    radial-gradient(ellipse 60% 70% at 92% 18%, rgba(254, 215, 170, 0.38), transparent 65%),
+    radial-gradient(ellipse 50% 55% at 55% 85%, rgba(224, 242, 254, 0.45), transparent 70%),
+    linear-gradient(180deg, #f5fffd 0%, #ffffff 100%);
+}
+
+.section-pastel-soft {
+  background:
+    radial-gradient(ellipse 50% 60% at 8% 50%, rgba(204, 251, 241, 0.35), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 92% 50%, rgba(237, 233, 254, 0.35), transparent 65%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+/* Subtle decorative dot grid */
+.dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.45) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
 }
 
 /* Subtle, accessible animations */
@@ -54,8 +69,22 @@
   }
 }
 
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .animate-fade-in-up {
   animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
 }
 
 .animation-delay-100 {
@@ -81,25 +110,25 @@
   }
 }
 
-/* Surface helpers */
+/* Sharp Light Card Surfaces */
 .glass-card {
-  background: linear-gradient(180deg, rgba(17, 24, 44, 0.85) 0%, rgba(11, 17, 32, 0.92) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow: 0 10px 30px -12px rgba(2, 6, 23, 0.65);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 30px -14px rgba(15, 23, 42, 0.08);
 }
 
 .glass-card-hover {
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .glass-card-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgba(59, 130, 246, 0.45);
-  box-shadow: 0 18px 40px -16px rgba(59, 130, 246, 0.25);
+  transform: translateY(-4px);
+  border-color: #a7f3d0;
+  box-shadow: 0 22px 42px -18px rgba(16, 185, 129, 0.22);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #60a5fa 0%, #38bdf8 45%, #a78bfa 100%);
+  background: linear-gradient(135deg, #059669 0%, #0284c7 55%, #7c3aed 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

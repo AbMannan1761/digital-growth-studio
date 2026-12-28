@@ -1,4 +1,5 @@
 import React from 'react';
+import { AboutPreview } from '../components/sections/AboutPreview';
 import { AudienceStrip } from '../components/sections/AudienceStrip';
 import { FaqPreview } from '../components/sections/FaqPreview';
 import { HeroSection } from '../components/sections/HeroSection';
@@ -19,6 +20,7 @@ export const HomePage: React.FC = () => {
       <HeroSection />
       <AudienceStrip />
       <ServicesPreview />
+      <AboutPreview />
       <ProcessSection compact />
       <PortfolioPreview />
       <PackagesPreview />

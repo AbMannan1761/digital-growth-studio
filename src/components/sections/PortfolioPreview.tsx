@@ -6,12 +6,18 @@ import { Button } from '../ui/Button';
 import { DemoNotice } from '../ui/DemoNotice';
 import { SectionHeader } from '../ui/SectionHeader';
 
+const SAMPLE_HEADER_GRADIENTS = [
+  'from-sky-100 via-blue-50 to-indigo-100',
+  'from-emerald-100 via-teal-50 to-cyan-100',
+  'from-violet-100 via-purple-50 to-pink-100',
+];
+
 export const PortfolioPreview: React.FC = () => {
   const { lang, t } = useLanguage();
   const featured = PORTFOLIO_ITEMS.slice(0, 3);
 
   return (
-    <section className="py-18 sm:py-24">
+    <section className="section-pastel-soft border-y border-slate-200/70 py-18 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={lang === 'bn' ? 'আমাদের কাজ (নমুনা)' : 'Sample Portfolio'}
@@ -38,40 +44,44 @@ export const PortfolioPreview: React.FC = () => {
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {featured.map((item) => (
+          {featured.map((item, i) => (
             <article
               key={item.id}
               className="glass-card glass-card-hover flex flex-col overflow-hidden rounded-2xl"
             >
-              {/* Visual Header */}
+              {/* Crisp Pastel Visual Header */}
               <div
-                className={`relative border-b border-slate-800/80 bg-gradient-to-br ${item.accentFrom} ${item.accentTo} p-6`}
+                className={`relative border-b border-slate-200/70 bg-gradient-to-br ${
+                  SAMPLE_HEADER_GRADIENTS[i % SAMPLE_HEADER_GRADIENTS.length]
+                } p-6`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
                     {t(COMMON_TEXT.sampleBadge)}
                   </span>
-                  <span className="rounded-full border border-slate-700/80 bg-slate-900/70 px-3 py-1 text-xs font-medium text-slate-200">
+                  <span className="rounded-full border border-white/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-2xs">
                     {t(item.categoryLabel)}
                   </span>
                 </div>
-                <div className="mt-5 flex items-center gap-2 text-xs font-medium text-sky-300">
+                <div className="mt-5 flex items-center gap-2 text-xs font-bold text-emerald-700">
                   <FolderKanban className="h-4 w-4" aria-hidden="true" />
                   <span>{t(item.businessType)}</span>
                 </div>
-                <h3 className="mt-2 text-lg font-bold text-white leading-snug">{t(item.title)}</h3>
+                <h3 className="mt-2 text-lg font-bold text-slate-900 leading-snug">
+                  {t(item.title)}
+                </h3>
               </div>
 
               {/* Body */}
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between bg-white p-6">
                 <div>
-                  <p className="text-sm leading-relaxed text-slate-300">{t(item.summary)}</p>
+                  <p className="text-sm leading-relaxed text-slate-600">{t(item.summary)}</p>
 
                   <ul className="mt-5 space-y-2">
                     {item.deliverables.map((del, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-slate-200">
+                      <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-sky-400"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
                           aria-hidden="true"
                         />
                         <span>{t(del)}</span>
@@ -80,7 +90,7 @@ export const PortfolioPreview: React.FC = () => {
                   </ul>
                 </div>
 
-                <p className="mt-5 rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-xs leading-relaxed text-slate-400">
+                <p className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-500">
                   {t(item.sampleOutcomeNote)}
                 </p>
               </div>

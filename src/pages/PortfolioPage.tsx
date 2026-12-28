@@ -20,6 +20,14 @@ const FILTER_OPTIONS: Array<{ value: CategoryFilter; label: { bn: string; en: st
   { value: 'video', label: { bn: 'ভিডিও ও রিলস', en: 'Video & Reels' } },
 ];
 
+const HEADER_GRADIENTS = [
+  'from-sky-100 via-blue-50 to-indigo-100',
+  'from-emerald-100 via-teal-50 to-cyan-100',
+  'from-violet-100 via-purple-50 to-pink-100',
+  'from-amber-100 via-orange-50 to-rose-100',
+  'from-cyan-100 via-sky-50 to-emerald-100',
+];
+
 export const PortfolioPage: React.FC = () => {
   usePageMeta(PAGE_META.portfolio);
   const { lang, t } = useLanguage();
@@ -32,7 +40,7 @@ export const PortfolioPage: React.FC = () => {
 
   return (
     <>
-      <section className="pt-14 pb-10 sm:pt-20 sm:pb-12">
+      <section className="hero-pastel-bg pt-14 pb-10 sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow={lang === 'bn' ? 'আমাদের কাজ / পোর্টফোলিও' : 'Our Work / Portfolio'}
@@ -75,8 +83,8 @@ export const PortfolioPage: React.FC = () => {
                   onClick={() => setActiveCategory(opt.value)}
                   className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25'
-                      : 'border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700 hover:text-white'
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/20'
+                      : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:text-emerald-700'
                   }`}
                 >
                   {t(opt.label)}
@@ -87,45 +95,49 @@ export const PortfolioPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="pb-16 sm:pb-24">
+      <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredItems.map((item) => (
+            {filteredItems.map((item, i) => (
               <article
                 key={item.id}
                 className="glass-card glass-card-hover flex flex-col overflow-hidden rounded-3xl"
               >
                 <div
-                  className={`border-b border-slate-800/80 bg-gradient-to-br ${item.accentFrom} ${item.accentTo} p-6`}
+                  className={`border-b border-slate-200/70 bg-gradient-to-br ${
+                    HEADER_GRADIENTS[i % HEADER_GRADIENTS.length]
+                  } p-6`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-200">
+                    <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
                       {t(COMMON_TEXT.sampleBadge)}
                     </span>
-                    <span className="rounded-full border border-slate-700/80 bg-slate-900/70 px-3 py-1 text-xs font-medium text-slate-200">
+                    <span className="rounded-full border border-white/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700">
                       {t(item.categoryLabel)}
                     </span>
                   </div>
 
-                  <div className="mt-5 flex items-center gap-2 text-xs font-medium text-sky-300">
+                  <div className="mt-5 flex items-center gap-2 text-xs font-bold text-emerald-700">
                     <FolderKanban className="h-4 w-4" aria-hidden="true" />
                     <span>{t(item.businessType)}</span>
                   </div>
-                  <h2 className="mt-2 text-xl font-bold text-white leading-snug">{t(item.title)}</h2>
+                  <h2 className="mt-2 text-xl font-bold text-slate-900 leading-snug">
+                    {t(item.title)}
+                  </h2>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between bg-white p-6">
                   <div>
-                    <p className="text-sm leading-relaxed text-slate-300">{t(item.summary)}</p>
+                    <p className="text-sm leading-relaxed text-slate-600">{t(item.summary)}</p>
 
-                    <h3 className="mt-5 text-xs font-semibold tracking-wider text-slate-400 uppercase">
+                    <h3 className="mt-5 text-xs font-bold tracking-wider text-slate-500 uppercase">
                       {lang === 'bn' ? 'অন্তর্ভুক্ত কাজের ধরন' : 'Sample Deliverables'}
                     </h3>
                     <ul className="mt-2.5 space-y-2">
                       {item.deliverables.map((del, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-200">
+                        <li key={idx} className="flex items-start gap-2 text-sm text-slate-700">
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-sky-400"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"
                             aria-hidden="true"
                           />
                           <span>{t(del)}</span>
@@ -135,8 +147,8 @@ export const PortfolioPage: React.FC = () => {
                   </div>
 
                   <div className="mt-6 space-y-4">
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 text-xs leading-relaxed text-slate-400">
-                      <span className="font-semibold text-slate-300">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-relaxed text-slate-500">
+                      <span className="font-bold text-slate-700">
                         {lang === 'bn' ? 'ফলাফল নোট: ' : 'Outcome Note: '}
                       </span>
                       {t(item.sampleOutcomeNote)}

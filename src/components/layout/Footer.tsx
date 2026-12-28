@@ -10,18 +10,20 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-800/90 bg-[#050811] text-slate-300">
+    <footer className="border-t border-slate-200 bg-gradient-to-b from-slate-50 to-white text-slate-600">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
                 <TrendingUp className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-lg font-bold text-white">{BRAND_CONFIG.name[lang]}</span>
+              <span className="text-lg font-extrabold text-slate-900">
+                {BRAND_CONFIG.name[lang]}
+              </span>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-slate-600">
               {BRAND_CONFIG.tagline[lang]}
             </p>
             <p className="text-xs leading-relaxed text-slate-500">
@@ -33,7 +35,7 @@ export const Footer: React.FC = () => {
               href={getWhatsAppUrl(lang)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {t(COMMON_TEXT.whatsappCta)}
@@ -42,7 +44,7 @@ export const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-semibold tracking-wide text-white">
+            <h3 className="text-sm font-bold tracking-wide text-slate-900">
               {lang === 'bn' ? 'প্রয়োজনীয় লিংক' : 'Quick Links'}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -50,7 +52,7 @@ export const Footer: React.FC = () => {
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="text-slate-400 transition-colors hover:text-sky-300"
+                    className="text-slate-600 transition-colors hover:text-emerald-700"
                   >
                     {t(item.label)}
                   </Link>
@@ -61,7 +63,7 @@ export const Footer: React.FC = () => {
 
           {/* Core Services */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold tracking-wide text-white">
+            <h3 className="text-sm font-bold tracking-wide text-slate-900">
               {lang === 'bn' ? 'মূল সেবাসমূহ' : 'Core Services'}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -69,7 +71,7 @@ export const Footer: React.FC = () => {
                 <li key={service.id}>
                   <Link
                     to={`/services#${service.id}`}
-                    className="text-slate-400 transition-colors hover:text-sky-300"
+                    className="text-slate-600 transition-colors hover:text-emerald-700"
                   >
                     {t(service.title)}
                   </Link>
@@ -80,36 +82,36 @@ export const Footer: React.FC = () => {
 
           {/* Contact Info */}
           <div className="lg:col-span-3">
-            <h3 className="text-sm font-semibold tracking-wide text-white">
+            <h3 className="text-sm font-bold tracking-wide text-slate-900">
               {lang === 'bn' ? 'যোগাযোগ' : 'Contact'}
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+            <ul className="mt-4 space-y-3 text-sm text-slate-600">
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                 <a
                   href={`mailto:${BRAND_CONFIG.contact.email}`}
-                  className="break-all transition-colors hover:text-white"
+                  className="break-all transition-colors hover:text-slate-900"
                 >
                   {BRAND_CONFIG.contact.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span>{BRAND_CONFIG.contact.phoneDisplay[lang]}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span>{BRAND_CONFIG.contact.location[lang]}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                 <span>{BRAND_CONFIG.contact.workingHours[lang]}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>
             © {currentYear} {BRAND_CONFIG.name[lang]}.{' '}
             {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}

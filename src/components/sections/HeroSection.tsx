@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Layers, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { COMMON_TEXT, HERO_CONTENT } from '../../data/content';
 import { Button } from '../ui/Button';
@@ -8,33 +8,41 @@ export const HeroSection: React.FC = () => {
   const { lang, t } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-16 sm:pt-18 sm:pb-24 lg:pt-22 lg:pb-28">
-      {/* Subtle decorative glow */}
+    <section className="hero-pastel-bg relative overflow-hidden pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+      {/* Subtle geometric accents matching sharp modern cartoon aesthetic */}
       <div
-        className="pointer-events-none absolute top-10 left-1/2 -z-10 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 via-sky-500/15 to-violet-600/20 blur-3xl"
+        className="dot-grid pointer-events-none absolute top-12 left-6 hidden h-24 w-24 opacity-60 lg:block"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-24 right-12 hidden h-3.5 w-3.5 rounded-full border-2 border-amber-400 lg:block"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-20 left-1/2 hidden h-3 w-3 rotate-45 bg-violet-400/70 lg:block"
         aria-hidden="true"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Copy */}
-          <div className="lg:col-span-7 animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold text-sky-300 sm:text-sm">
-              <Sparkles className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+          <div className="lg:col-span-6 animate-fade-in-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/90 px-4 py-1.5 text-xs font-bold text-emerald-700 shadow-xs sm:text-sm">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
               <span>{t(HERO_CONTENT.eyebrow)}</span>
             </div>
 
-            <h1 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.35rem] leading-[1.2]">
+            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] leading-[1.18]">
               {t(HERO_CONTENT.headlineStart)}
               <span className="text-gradient">{t(HERO_CONTENT.headlineHighlight)}</span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg lg:text-xl">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
               {t(HERO_CONTENT.subtitle)}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <Button to="/contact" size="lg" className="w-full sm:w-auto">
                 {t(COMMON_TEXT.freeConsultation)}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -45,14 +53,14 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Trust Points */}
-            <ul className="mt-8 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <ul className="mt-7 space-y-2.5">
               {HERO_CONTENT.trustPoints.map((point, index) => (
                 <li
                   key={index}
-                  className="flex items-center gap-2.5 text-sm text-slate-300"
+                  className="flex items-center gap-2.5 text-sm font-medium text-slate-700"
                 >
                   <CheckCircle2
-                    className="h-4.5 w-4.5 shrink-0 text-sky-400"
+                    className="h-4.5 w-4.5 shrink-0 text-emerald-500"
                     aria-hidden="true"
                   />
                   <span>{t(point)}</span>
@@ -61,54 +69,48 @@ export const HeroSection: React.FC = () => {
             </ul>
           </div>
 
-          {/* Right Overview Card */}
-          <div className="lg:col-span-5 animate-fade-in-up animation-delay-200">
-            <div className="glass-card relative rounded-3xl p-6 sm:p-8">
-              <div className="mb-6 flex items-center justify-between border-b border-slate-800/80 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-sky-400 border border-blue-500/25">
-                    <Layers className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-white">
-                      {lang === 'bn' ? 'এক ছাদের নিচে ডিজিটাল টিম' : 'Unified Digital Team'}
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      {lang === 'bn' ? 'পরিকল্পনা থেকে বাস্তবায়ন পর্যন্ত' : 'From planning to execution'}
-                    </p>
-                  </div>
-                </div>
-                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
-                  {lang === 'bn' ? 'সক্রিয়' : 'Available'}
-                </span>
+          {/* Right 3D Cartoon Illustration */}
+          <div className="lg:col-span-6 animate-fade-in-up animation-delay-200">
+            <div className="relative mx-auto max-w-xl">
+              <div className="relative overflow-hidden rounded-3xl bg-white/60 p-3 shadow-2xl shadow-slate-900/5 ring-1 ring-white/80 backdrop-blur-xs">
+                <img
+                  src="/images/hero-cartoon.jpg"
+                  alt={
+                    lang === 'bn'
+                      ? 'ABM Infotech-এর ৩ডি কার্টুন ডিজিটাল টিম ওয়েবসাইট, ভিডিও অ্যাড ও মার্কেটিং পরিকল্পনা করছে'
+                      : '3D cartoon digital agency specialists collaborating on websites, video ads, and digital strategy'
+                  }
+                  className="h-auto w-full rounded-2xl object-cover mix-blend-multiply"
+                />
               </div>
 
-              <div className="space-y-4">
+              {/* Crisp floating highlight badges */}
+              <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
                 {HERO_CONTENT.highlights.map((item, idx) => (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-slate-800/90 bg-[#080e1d]/90 p-4 transition-colors hover:border-blue-500/35"
+                    className="rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-sm sm:p-3.5"
                   >
-                    <span className="text-xs font-medium text-sky-400">{t(item.label)}</span>
-                    <p className="mt-1 text-base font-bold text-white">{t(item.value)}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-400 sm:text-sm">
-                      {t(item.desc)}
+                    <span className="block text-[11px] font-semibold text-emerald-600">
+                      {t(item.label)}
+                    </span>
+                    <p className="mt-0.5 text-xs font-bold text-slate-900 sm:text-sm leading-snug">
+                      {t(item.value)}
                     </p>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-6 flex items-center justify-between rounded-2xl border border-violet-500/25 bg-violet-500/10 px-4 py-3 text-xs text-violet-200 sm:text-sm">
-                <span>
-                  {lang === 'bn'
-                    ? 'প্রথম আলোচনা সম্পূর্ণ ফ্রি ও বাধ্যবাধকতামুক্ত'
-                    : 'First consultation is free with no obligation'}
-                </span>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Crisp diagonal transition to white */}
+      <div
+        className="pointer-events-none absolute right-0 bottom-0 left-0 h-10 bg-white"
+        style={{ clipPath: 'polygon(0 100%, 100% 0, 100% 100%)' }}
+        aria-hidden="true"
+      />
     </section>
   );
 };

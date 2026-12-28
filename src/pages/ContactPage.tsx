@@ -160,10 +160,10 @@ export const ContactPage: React.FC = () => {
   };
 
   const inputBaseClass =
-    'mt-1.5 block w-full rounded-xl border bg-[#070c18] px-4 py-3 text-sm text-white placeholder-slate-500 transition-colors focus:border-sky-400 focus:outline-none sm:text-base';
+    'mt-1.5 block w-full rounded-xl border bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-500 focus:bg-white focus:outline-none sm:text-base';
 
   return (
-    <section className="pt-14 pb-20 sm:pt-20 sm:pb-24">
+    <section className="hero-pastel-bg pt-14 pb-20 sm:pt-20 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={lang === 'bn' ? 'যোগাযোগ ও ফ্রি কনসালটেশন' : 'Contact & Free Consultation'}
@@ -198,12 +198,12 @@ export const ContactPage: React.FC = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-6 text-center sm:p-8"
+                className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-6 text-center sm:p-8"
               >
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-300">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
                   <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <h2 className="mt-4 text-xl font-bold text-white sm:text-2xl">
+                <h2 className="mt-4 text-xl font-bold text-slate-900 sm:text-2xl">
                   {submittedResult.mode === 'demo'
                     ? lang === 'bn'
                       ? 'ডেমো বার্তা সফলভাবে গৃহীত হয়েছে!'
@@ -212,7 +212,7 @@ export const ContactPage: React.FC = () => {
                       ? 'আপনার বার্তা সফলভাবে পাঠানো হয়েছে!'
                       : 'Your Inquiry Has Been Sent!'}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-200 sm:text-base">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
                   {submittedResult.mode === 'demo'
                     ? lang === 'bn'
                       ? 'এটি একটি ডেমো সাবমিশন (ব্যাকএন্ড সংযুক্ত নয়)। বাস্তব যোগাযোগের জন্য নিচের WhatsApp বাটন ব্যবহার করতে পারেন।'
@@ -221,7 +221,7 @@ export const ContactPage: React.FC = () => {
                       ? 'ধন্যবাদ! আমাদের টিম শীঘ্রই আপনার সাথে যোগাযোগ করবে।'
                       : 'Thank you! Our team will reach out to you shortly.'}
                 </p>
-                <p className="mt-4 inline-block rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-1.5 text-xs font-mono text-sky-300">
+                <p className="mt-4 inline-block rounded-lg border border-emerald-200 bg-white px-3.5 py-1.5 text-xs font-mono font-semibold text-emerald-700">
                   {lang === 'bn' ? 'রেফারেন্স আইডি: ' : 'Reference ID: '}
                   {submittedResult.referenceId}
                 </p>
@@ -251,9 +251,9 @@ export const ContactPage: React.FC = () => {
                 <div className="grid gap-5 sm:grid-cols-2">
                   {/* Name */}
                   <div>
-                    <label htmlFor="contact-name" className="block text-sm font-medium text-slate-200">
+                    <label htmlFor="contact-name" className="block text-sm font-semibold text-slate-700">
                       {lang === 'bn' ? 'আপনার নাম' : 'Your Name'}{' '}
-                      <span className="text-rose-400" aria-hidden="true">*</span>
+                      <span className="text-rose-500" aria-hidden="true">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -266,11 +266,11 @@ export const ContactPage: React.FC = () => {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'error-name' : undefined}
                       className={`${inputBaseClass} ${
-                        errors.name ? 'border-rose-500/70' : 'border-slate-700/80'
+                        errors.name ? 'border-rose-400' : 'border-slate-200'
                       }`}
                     />
                     {errors.name && (
-                      <p id="error-name" className="mt-1.5 text-xs text-rose-400">
+                      <p id="error-name" className="mt-1.5 text-xs font-medium text-rose-600">
                         {errors.name}
                       </p>
                     )}
@@ -278,9 +278,9 @@ export const ContactPage: React.FC = () => {
 
                   {/* Phone */}
                   <div>
-                    <label htmlFor="contact-phone" className="block text-sm font-medium text-slate-200">
+                    <label htmlFor="contact-phone" className="block text-sm font-semibold text-slate-700">
                       {lang === 'bn' ? 'ফোন / WhatsApp নম্বর' : 'Phone / WhatsApp Number'}{' '}
-                      <span className="text-rose-400" aria-hidden="true">*</span>
+                      <span className="text-rose-500" aria-hidden="true">*</span>
                     </label>
                     <input
                       id="contact-phone"
@@ -293,11 +293,11 @@ export const ContactPage: React.FC = () => {
                       aria-invalid={Boolean(errors.phone)}
                       aria-describedby={errors.phone ? 'error-phone' : undefined}
                       className={`${inputBaseClass} ${
-                        errors.phone ? 'border-rose-500/70' : 'border-slate-700/80'
+                        errors.phone ? 'border-rose-400' : 'border-slate-200'
                       }`}
                     />
                     {errors.phone && (
-                      <p id="error-phone" className="mt-1.5 text-xs text-rose-400">
+                      <p id="error-phone" className="mt-1.5 text-xs font-medium text-rose-600">
                         {errors.phone}
                       </p>
                     )}
@@ -306,9 +306,9 @@ export const ContactPage: React.FC = () => {
 
                 {/* Email */}
                 <div>
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-slate-200">
+                  <label htmlFor="contact-email" className="block text-sm font-semibold text-slate-700">
                     {lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email Address'}{' '}
-                    <span className="text-rose-400" aria-hidden="true">*</span>
+                    <span className="text-rose-500" aria-hidden="true">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -321,11 +321,11 @@ export const ContactPage: React.FC = () => {
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'error-email' : undefined}
                     className={`${inputBaseClass} ${
-                      errors.email ? 'border-rose-500/70' : 'border-slate-700/80'
+                      errors.email ? 'border-rose-400' : 'border-slate-200'
                     }`}
                   />
                   {errors.email && (
-                    <p id="error-email" className="mt-1.5 text-xs text-rose-400">
+                    <p id="error-email" className="mt-1.5 text-xs font-medium text-rose-600">
                       {errors.email}
                     </p>
                   )}
@@ -336,10 +336,10 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="contact-business-type"
-                      className="block text-sm font-medium text-slate-200"
+                      className="block text-sm font-semibold text-slate-700"
                     >
                       {lang === 'bn' ? 'ব্যবসার ধরন' : 'Business Type'}{' '}
-                      <span className="text-rose-400" aria-hidden="true">*</span>
+                      <span className="text-rose-500" aria-hidden="true">*</span>
                     </label>
                     <select
                       id="contact-business-type"
@@ -349,7 +349,7 @@ export const ContactPage: React.FC = () => {
                       aria-invalid={Boolean(errors.businessType)}
                       aria-describedby={errors.businessType ? 'error-business-type' : undefined}
                       className={`${inputBaseClass} ${
-                        errors.businessType ? 'border-rose-500/70' : 'border-slate-700/80'
+                        errors.businessType ? 'border-rose-400' : 'border-slate-200'
                       }`}
                     >
                       <option value="">
@@ -362,7 +362,7 @@ export const ContactPage: React.FC = () => {
                       ))}
                     </select>
                     {errors.businessType && (
-                      <p id="error-business-type" className="mt-1.5 text-xs text-rose-400">
+                      <p id="error-business-type" className="mt-1.5 text-xs font-medium text-rose-600">
                         {errors.businessType}
                       </p>
                     )}
@@ -372,10 +372,10 @@ export const ContactPage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block text-sm font-medium text-slate-200"
+                      className="block text-sm font-semibold text-slate-700"
                     >
                       {lang === 'bn' ? 'প্রয়োজনীয় সেবা' : 'Needed Service'}{' '}
-                      <span className="text-rose-400" aria-hidden="true">*</span>
+                      <span className="text-rose-500" aria-hidden="true">*</span>
                     </label>
                     <select
                       id="contact-service"
@@ -385,7 +385,7 @@ export const ContactPage: React.FC = () => {
                       aria-invalid={Boolean(errors.service)}
                       aria-describedby={errors.service ? 'error-service' : undefined}
                       className={`${inputBaseClass} ${
-                        errors.service ? 'border-rose-500/70' : 'border-slate-700/80'
+                        errors.service ? 'border-rose-400' : 'border-slate-200'
                       }`}
                     >
                       <option value="">
@@ -403,7 +403,7 @@ export const ContactPage: React.FC = () => {
                       </option>
                     </select>
                     {errors.service && (
-                      <p id="error-service" className="mt-1.5 text-xs text-rose-400">
+                      <p id="error-service" className="mt-1.5 text-xs font-medium text-rose-600">
                         {errors.service}
                       </p>
                     )}
@@ -412,9 +412,9 @@ export const ContactPage: React.FC = () => {
 
                 {/* Message */}
                 <div>
-                  <label htmlFor="contact-message" className="block text-sm font-medium text-slate-200">
+                  <label htmlFor="contact-message" className="block text-sm font-semibold text-slate-700">
                     {lang === 'bn' ? 'আপনার বার্তা / প্রজেক্ট বিবরণ' : 'Your Message / Project Brief'}{' '}
-                    <span className="text-rose-400" aria-hidden="true">*</span>
+                    <span className="text-rose-500" aria-hidden="true">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -430,11 +430,11 @@ export const ContactPage: React.FC = () => {
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'error-message' : undefined}
                     className={`${inputBaseClass} resize-y ${
-                      errors.message ? 'border-rose-500/70' : 'border-slate-700/80'
+                      errors.message ? 'border-rose-400' : 'border-slate-200'
                     }`}
                   />
                   {errors.message && (
-                    <p id="error-message" className="mt-1.5 text-xs text-rose-400">
+                    <p id="error-message" className="mt-1.5 text-xs font-medium text-rose-600">
                       {errors.message}
                     </p>
                   )}
@@ -443,7 +443,7 @@ export const ContactPage: React.FC = () => {
                 {submitError && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-sm text-rose-200"
+                    className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{submitError}</span>
@@ -467,10 +467,10 @@ export const ContactPage: React.FC = () => {
           {/* Right Contact Info & WhatsApp */}
           <div className="space-y-6 lg:col-span-5">
             <div className="glass-card rounded-3xl p-6 sm:p-8">
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="text-xl font-bold text-slate-900">
                 {lang === 'bn' ? 'সরাসরি যোগাযোগ করুন' : 'Direct Contact Channels'}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 {lang === 'bn'
                   ? 'দ্রুত আলোচনার জন্য WhatsApp-এ বার্তা পাঠাতে পারেন অথবা ইমেইলে আপনার প্রয়োজন জানাতে পারেন।'
                   : 'Message us on WhatsApp for faster replies or email your brief anytime.'}
@@ -490,42 +490,42 @@ export const ContactPage: React.FC = () => {
                 </Button>
               </div>
 
-              <ul className="mt-7 space-y-4 border-t border-slate-800/80 pt-6 text-sm text-slate-300">
+              <ul className="mt-7 space-y-4 border-t border-slate-100 pt-6 text-sm text-slate-600">
                 <li className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-slate-400">{lang === 'bn' ? 'ইমেইল' : 'Email'}</p>
+                    <p className="text-xs text-slate-500">{lang === 'bn' ? 'ইমেইল' : 'Email'}</p>
                     <a
                       href={`mailto:${BRAND_CONFIG.contact.email}`}
-                      className="font-medium text-white hover:text-sky-300 break-all"
+                      className="font-semibold text-slate-900 hover:text-emerald-700 break-all"
                     >
                       {BRAND_CONFIG.contact.email}
                     </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-slate-400">{lang === 'bn' ? 'ফোন' : 'Phone'}</p>
-                    <p className="font-medium text-white">
+                    <p className="text-xs text-slate-500">{lang === 'bn' ? 'ফোন' : 'Phone'}</p>
+                    <p className="font-semibold text-slate-900">
                       {BRAND_CONFIG.contact.phoneDisplay[lang]}
                     </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-slate-400">{lang === 'bn' ? 'অবস্থান' : 'Location'}</p>
-                    <p className="font-medium text-white">{BRAND_CONFIG.contact.location[lang]}</p>
+                    <p className="text-xs text-slate-500">{lang === 'bn' ? 'অবস্থান' : 'Location'}</p>
+                    <p className="font-semibold text-slate-900">{BRAND_CONFIG.contact.location[lang]}</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-sky-400" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <div>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       {lang === 'bn' ? 'কর্মঘণ্টা' : 'Working Hours'}
                     </p>
-                    <p className="font-medium text-white">
+                    <p className="font-semibold text-slate-900">
                       {BRAND_CONFIG.contact.workingHours[lang]}
                     </p>
                   </div>
@@ -533,13 +533,13 @@ export const ContactPage: React.FC = () => {
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-blue-500/25 bg-blue-500/10 p-6">
-              <h3 className="text-base font-bold text-white">
+            <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-6">
+              <h3 className="text-base font-bold text-slate-900">
                 {lang === 'bn'
                   ? 'ফ্রি কনসালটেশনে কী আলোচনা হবে?'
                   : 'What Happens in the Free Consultation?'}
               </h3>
-              <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              <ul className="mt-3 space-y-2 text-sm text-slate-700">
                 <li>
                   •{' '}
                   {lang === 'bn'

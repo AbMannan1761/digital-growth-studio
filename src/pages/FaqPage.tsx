@@ -12,7 +12,7 @@ export const FaqPage: React.FC = () => {
 
   return (
     <>
-      <section className="pt-14 pb-10 sm:pt-20 sm:pb-12">
+      <section className="hero-pastel-bg pt-14 pb-12 sm:pt-20 sm:pb-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow={lang === 'bn' ? 'সাধারণ প্রশ্নাবলি (FAQ)' : 'Frequently Asked Questions'}
@@ -30,7 +30,7 @@ export const FaqPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="pb-16 sm:pb-24">
+      <section className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Accordion items={FAQS} />
         </div>

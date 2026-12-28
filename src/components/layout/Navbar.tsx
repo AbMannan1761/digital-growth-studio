@@ -25,10 +25,10 @@ export const Navbar: React.FC = () => {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060913]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         {t(COMMON_TEXT.skipToContent)}
       </a>
@@ -37,33 +37,38 @@ export const Navbar: React.FC = () => {
         {/* Brand */}
         <Link
           to="/"
-          className="group flex items-center gap-2.5 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-sky-400"
+          className="group flex items-center gap-2.5 rounded-xl py-1 focus-visible:outline-2 focus-visible:outline-emerald-500"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/30 transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25 transition-transform duration-200 group-hover:scale-105">
             <TrendingUp className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="leading-tight">
-            <span className="block text-base font-bold text-white sm:text-lg">
+            <span className="block text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
               {BRAND_CONFIG.name[lang]}
             </span>
-            <span className="hidden text-[11px] font-medium text-slate-400 sm:block">
-              {lang === 'bn' ? 'ওয়েবসাইট, ভিডিও অ্যাড ও সব ডিজিটাল সলিউশন' : 'All Digital Services & Ad Solutions'}
+            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
+              {lang === 'bn'
+                ? 'ওয়েবসাইট, ভিডিও অ্যাড ও সব ডিজিটাল সলিউশন'
+                : 'All Digital Services & Ad Solutions'}
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Main navigation'} className="hidden lg:flex lg:items-center lg:gap-1">
+        <nav
+          aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Main navigation'}
+          className="hidden lg:flex lg:items-center lg:gap-1"
+        >
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                `rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'bg-blue-500/15 text-sky-300'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`
               }
             >
@@ -78,9 +83,9 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={toggleLang}
             aria-label={lang === 'bn' ? 'Switch language to English' : 'ভাষা বাংলায় পরিবর্তন করুন'}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-2 text-xs font-semibold text-slate-200 transition-colors hover:border-blue-400/60 hover:text-white cursor-pointer sm:px-3 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 cursor-pointer sm:px-3 sm:text-sm"
           >
-            <Globe className="h-4 w-4 text-sky-400" aria-hidden="true" />
+            <Globe className="h-4 w-4 text-emerald-600" aria-hidden="true" />
             <span>{lang === 'bn' ? 'EN' : 'বাংলা'}</span>
           </button>
 
@@ -104,7 +109,7 @@ export const Navbar: React.FC = () => {
                   ? 'মেনু খুলুন'
                   : 'Open menu'
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-200 hover:border-slate-600 hover:text-white lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900 lg:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -119,7 +124,7 @@ export const Navbar: React.FC = () => {
       {mobileOpen && (
         <div
           id="mobile-navigation-menu"
-          className="border-t border-slate-800 bg-[#080d1a] px-4 pt-3 pb-6 lg:hidden"
+          className="border-t border-slate-200 bg-white px-4 pt-3 pb-6 shadow-lg lg:hidden"
         >
           <nav
             aria-label={lang === 'bn' ? 'মোবাইল নেভিগেশন' : 'Mobile navigation'}
@@ -131,10 +136,10 @@ export const Navbar: React.FC = () => {
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                  `rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
                     isActive
-                      ? 'bg-blue-500/15 text-sky-300'
-                      : 'text-slate-200 hover:bg-slate-800/70 hover:text-white'
+                      ? 'bg-emerald-50 text-emerald-700'
+                      : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                   }`
                 }
               >
@@ -142,7 +147,7 @@ export const Navbar: React.FC = () => {
               </NavLink>
             ))}
           </nav>
-          <div className="mt-4 pt-4 border-t border-slate-800">
+          <div className="mt-4 border-t border-slate-200 pt-4">
             <Button to="/contact" size="md" className="w-full">
               {t(COMMON_TEXT.freeConsultation)}
             </Button>
