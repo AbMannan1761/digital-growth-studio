@@ -1,0 +1,126 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Clock, Mail, MapPin, MessageCircle, Phone, TrendingUp } from 'lucide-react';
+import { BRAND_CONFIG, getWhatsAppUrl } from '../../config/brand';
+import { useLanguage } from '../../context/LanguageContext';
+import { COMMON_TEXT, NAV_ITEMS, SERVICES } from '../../data/content';
+
+export const Footer: React.FC = () => {
+  const { lang, t } = useLanguage();
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-slate-800/90 bg-[#050811] text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white">
+                <TrendingUp className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="text-lg font-bold text-white">{BRAND_CONFIG.name[lang]}</span>
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-400">
+              {BRAND_CONFIG.tagline[lang]}
+            </p>
+            <p className="text-xs leading-relaxed text-slate-500">
+              {lang === 'bn'
+                ? 'ছোট ও মাঝারি ব্যবসা, ই-কমার্স, রেস্টুরেন্ট, শিক্ষা প্রতিষ্ঠান, ব্যক্তিগত ব্র্যান্ড এবং স্টার্টআপের জন্য সমন্বিত ডিজিটাল সেবা।'
+                : 'Integrated digital marketing, branding, web development, and content solutions for growing businesses.'}
+            </p>
+            <a
+              href={getWhatsAppUrl(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/20"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t(COMMON_TEXT.whatsappCta)}
+            </a>
+          </div>
+
+          {/* Quick Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-semibold tracking-wide text-white">
+              {lang === 'bn' ? 'প্রয়োজনীয় লিংক' : 'Quick Links'}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="text-slate-400 transition-colors hover:text-sky-300"
+                  >
+                    {t(item.label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Core Services */}
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold tracking-wide text-white">
+              {lang === 'bn' ? 'মূল সেবাসমূহ' : 'Core Services'}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {SERVICES.slice(0, 6).map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={`/services#${service.id}`}
+                    className="text-slate-400 transition-colors hover:text-sky-300"
+                  >
+                    {t(service.title)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div className="lg:col-span-3">
+            <h3 className="text-sm font-semibold tracking-wide text-white">
+              {lang === 'bn' ? 'যোগাযোগ' : 'Contact'}
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <a
+                  href={`mailto:${BRAND_CONFIG.contact.email}`}
+                  className="break-all transition-colors hover:text-white"
+                >
+                  {BRAND_CONFIG.contact.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <span>{BRAND_CONFIG.contact.phoneDisplay[lang]}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <span>{BRAND_CONFIG.contact.location[lang]}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" aria-hidden="true" />
+                <span>{BRAND_CONFIG.contact.workingHours[lang]}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+          <p>
+            © {currentYear} {BRAND_CONFIG.name[lang]}.{' '}
+            {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}
+          </p>
+          <p>
+            {lang === 'bn'
+              ? 'অস্থায়ী ব্র্যান্ড নাম ও ডেমো তথ্য কনফিগারেশন থেকে সহজেই পরিবর্তনযোগ্য।'
+              : 'Temporary brand name & demo placeholders can be updated easily from brand config.'}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
