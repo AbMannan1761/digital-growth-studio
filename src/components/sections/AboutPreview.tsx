@@ -15,7 +15,7 @@ export const AboutPreview: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md rounded-3xl bg-gradient-to-br from-emerald-50/70 via-white to-violet-50/70 p-4 ring-1 ring-slate-200/70">
               <img
-                src="/images/about-team-cartoon.jpg"
+                src={`${import.meta.env.BASE_URL}images/about-team-cartoon.jpg`}
                 alt={
                   lang === 'bn'
                     ? 'ABM Infotech-এর ৩ডি কার্টুন ক্রিয়েটিভ ও ডেভেলপমেন্ট টিম'

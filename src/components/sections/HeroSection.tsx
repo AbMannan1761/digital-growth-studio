@@ -74,7 +74,7 @@ export const HeroSection: React.FC = () => {
             <div className="relative mx-auto max-w-xl">
               <div className="relative overflow-hidden rounded-3xl bg-white/60 p-3 shadow-2xl shadow-slate-900/5 ring-1 ring-white/80 backdrop-blur-xs">
                 <img
-                  src="/images/hero-cartoon.jpg"
+                  src={`${import.meta.env.BASE_URL}images/hero-cartoon.jpg`}
                   alt={
                     lang === 'bn'
                       ? 'ABM Infotech-এর ৩ডি কার্টুন ডিজিটাল টিম ওয়েবসাইট, ভিডিও অ্যাড ও মার্কেটিং পরিকল্পনা করছে'

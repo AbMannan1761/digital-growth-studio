@@ -27,7 +27,7 @@ const ScrollToTop: React.FC = () => {
 export function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <Layout>
           <Routes>
