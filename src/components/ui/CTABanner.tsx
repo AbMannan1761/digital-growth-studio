@@ -29,43 +29,45 @@ export const CTABanner: React.FC<CTABannerProps> = ({ title, subtitle }) => {
     <section aria-label={heading} className="py-16 sm:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="pop">
-          <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-6 py-12 shadow-xl shadow-slate-900/5 sm:px-12 sm:py-16">
-          <div
-            className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-amber-200/35 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-teal-200/40 blur-3xl"
-            aria-hidden="true"
-          />
+          <div className="lighting-border">
+            <div className="lighting-border-inner relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-violet-50 px-6 py-12 sm:px-12 sm:py-16">
+              <div
+                className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-fuchsia-300/25 blur-3xl"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-emerald-300/30 blur-3xl"
+                aria-hidden="true"
+              />
 
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-white px-4 py-1 text-xs font-bold text-emerald-700 shadow-xs sm:text-sm">
-              {BRAND_CONFIG.name[lang]}
-            </span>
-            <h2 className="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl leading-snug">
-              {heading}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">{desc}</p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-              <Button to="/contact" size="lg" className="w-full sm:w-auto">
-                {t(COMMON_TEXT.freeConsultation)}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button
-                href={getWhatsAppUrl(lang)}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-                {t(COMMON_TEXT.whatsappCta)}
-              </Button>
+              <div className="relative z-10 mx-auto max-w-3xl text-center">
+                <span className="inline-flex items-center rounded-full border border-violet-200 bg-white px-4 py-1 text-xs font-bold text-violet-700 shadow-xs sm:text-sm">
+                  {BRAND_CONFIG.name[lang]}
+                </span>
+                <h2 className="headline-gradient-vivid mt-4 text-2xl font-extrabold sm:text-3xl lg:text-4xl leading-snug">
+                  {heading}
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">{desc}</p>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+                  <Button to="/contact" size="lg" className="w-full sm:w-auto">
+                    {t(COMMON_TEXT.freeConsultation)}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                  <Button
+                    href={getWhatsAppUrl(lang)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="outline"
+                    size="lg"
+                    className="w-full sm:w-auto"
+                  >
+                    <MessageCircle className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                    {t(COMMON_TEXT.whatsappCta)}
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
         </Reveal>
       </div>
     </section>

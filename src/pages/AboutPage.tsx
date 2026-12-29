@@ -23,16 +23,18 @@ export const AboutPage: React.FC = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="mx-auto max-w-md rounded-3xl bg-white/80 p-4 shadow-xl shadow-slate-900/5 ring-1 ring-white">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/about-team-cartoon.jpg`}
-                  alt={
-                    lang === 'bn'
-                      ? 'ABM Infotech-এর ৩ডি কার্টুন টিম'
-                      : '3D cartoon illustration of the ABM Infotech team'
-                  }
-                  className="h-auto w-full rounded-2xl object-contain mix-blend-multiply"
-                />
+              <div className="lighting-border mx-auto max-w-md">
+                <div className="lighting-border-inner overflow-hidden p-3">
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/about-team-cartoon.jpg`}
+                    alt={
+                      lang === 'bn'
+                        ? 'ABM Infotech-এর ৩ডি কার্টুন টিম'
+                        : '3D cartoon illustration of the ABM Infotech team'
+                    }
+                    className="h-auto w-full rounded-2xl object-contain"
+                  />
+                </div>
               </div>
             </div>
             <div className="lg:col-span-7">

@@ -34,15 +34,15 @@ export type ButtonProps = LinkButtonProps | AnchorButtonProps | NativeButtonProp
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/20 hover:from-emerald-600 hover:to-teal-700 border border-emerald-500/20',
+    'bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 text-white shadow-lg shadow-teal-500/25 hover:from-emerald-600 hover:via-sky-600 hover:to-violet-600 border border-white/20',
   secondary:
-    'bg-slate-900 text-white hover:bg-slate-800 border border-slate-900',
+    'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md shadow-violet-600/25 hover:from-violet-700 hover:to-fuchsia-700 border border-white/20',
   outline:
-    'bg-white text-slate-800 border border-slate-300 hover:border-emerald-500 hover:text-emerald-700 hover:bg-emerald-50/60',
+    'bg-white text-slate-800 border-2 border-slate-200 hover:border-violet-400 hover:text-violet-700 hover:bg-violet-50/50',
   ghost:
-    'bg-transparent text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/70 border border-transparent',
+    'bg-transparent text-slate-700 hover:text-violet-700 hover:bg-violet-50/70 border border-transparent',
   whatsapp:
-    'bg-emerald-600 text-white hover:bg-emerald-700 shadow-md shadow-emerald-600/20 border border-emerald-500/20',
+    'bg-gradient-to-r from-emerald-500 to-green-600 text-white hover:from-emerald-600 hover:to-green-700 shadow-md shadow-emerald-600/25 border border-emerald-400/25',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
