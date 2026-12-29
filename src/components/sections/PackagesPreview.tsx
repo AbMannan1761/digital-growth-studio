@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PACKAGES } from '../../data/content';
 import { Button } from '../ui/Button';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
 interface PackagesPreviewProps {
@@ -15,30 +16,32 @@ export const PackagesPreview: React.FC<PackagesPreviewProps> = ({ showViewAllBut
   return (
     <section className="bg-white py-18 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow={lang === 'bn' ? 'প্যাকেজসমূহ' : 'Packages'}
-          title={
-            lang === 'bn'
-              ? 'ব্যবসার পর্যায় অনুযায়ী Starter, Growth ও Custom প্যাকেজ'
-              : 'Flexible Starter, Growth & Custom Packages'
-          }
-          subtitle={
-            lang === 'bn'
-              ? 'কোনো লুকানো খরচ বা অপ্রয়োজনীয় সেবা নয়। আপনার ব্যবসার লক্ষ্য ও বাজেট জেনে আমরা নির্দিষ্ট কোটেশন প্রদান করি।'
-              : 'No hidden fees or one-size-fits-all pricing. Tell us your goals and we will prepare a transparent quote.'
-          }
-        />
+        <Reveal variant="pop">
+          <SectionHeader
+            eyebrow={lang === 'bn' ? 'প্যাকেজসমূহ' : 'Packages'}
+            title={
+              lang === 'bn'
+                ? 'ব্যবসার পর্যায় অনুযায়ী Starter, Growth ও Custom প্যাকেজ'
+                : 'Flexible Starter, Growth & Custom Packages'
+            }
+            subtitle={
+              lang === 'bn'
+                ? 'কোনো লুকানো খরচ বা অপ্রয়োজনীয় সেবা নয়। আপনার ব্যবসার লক্ষ্য ও বাজেট জেনে আমরা নির্দিষ্ট কোটেশন প্রদান করি।'
+                : 'No hidden fees or one-size-fits-all pricing. Tell us your goals and we will prepare a transparent quote.'
+            }
+          />
+        </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {PACKAGES.map((pkg) => (
-            <article
-              key={pkg.id}
-              className={`relative flex flex-col justify-between rounded-3xl p-7 transition-all duration-200 ${
-                pkg.highlighted
-                  ? 'border-2 border-emerald-400 bg-gradient-to-b from-emerald-50/70 via-white to-white shadow-xl shadow-emerald-900/10'
-                  : 'glass-card glass-card-hover'
-              }`}
-            >
+          {PACKAGES.map((pkg, idx) => (
+            <Reveal key={pkg.id} variant="pop" delay={idx * 110}>
+              <article
+                className={`relative flex h-full flex-col justify-between rounded-3xl p-7 transition-all duration-200 ${
+                  pkg.highlighted
+                    ? 'border-2 border-emerald-400 bg-gradient-to-b from-emerald-50/70 via-white to-white shadow-xl shadow-emerald-900/10'
+                    : 'glass-card glass-card-hover'
+                }`}
+              >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-2xl font-extrabold text-slate-900">{pkg.tier}</h3>
@@ -83,6 +86,7 @@ export const PackagesPreview: React.FC<PackagesPreviewProps> = ({ showViewAllBut
                 </Button>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
 

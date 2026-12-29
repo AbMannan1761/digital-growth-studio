@@ -72,7 +72,7 @@ export const HeroSection: React.FC = () => {
           {/* Right 3D Cartoon Illustration */}
           <div className="lg:col-span-6 animate-fade-in-up animation-delay-200">
             <div className="relative mx-auto max-w-xl">
-              <div className="relative overflow-hidden rounded-3xl bg-white/60 p-3 shadow-2xl shadow-slate-900/5 ring-1 ring-white/80 backdrop-blur-xs">
+              <div className="animate-gentle-float relative overflow-hidden rounded-3xl bg-white/60 p-3 shadow-2xl shadow-slate-900/5 ring-1 ring-white/80 backdrop-blur-xs">
                 <img
                   src={`${import.meta.env.BASE_URL}images/hero-cartoon.jpg`}
                   alt={

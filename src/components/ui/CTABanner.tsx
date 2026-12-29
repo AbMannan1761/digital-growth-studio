@@ -4,6 +4,7 @@ import { BRAND_CONFIG, getWhatsAppUrl } from '../../config/brand';
 import { useLanguage } from '../../context/LanguageContext';
 import { COMMON_TEXT } from '../../data/content';
 import { Button } from './Button';
+import { Reveal } from './Reveal';
 
 interface CTABannerProps {
   title?: string;
@@ -27,7 +28,8 @@ export const CTABanner: React.FC<CTABannerProps> = ({ title, subtitle }) => {
   return (
     <section aria-label={heading} className="py-16 sm:py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-6 py-12 shadow-xl shadow-slate-900/5 sm:px-12 sm:py-16">
+        <Reveal variant="pop">
+          <div className="relative overflow-hidden rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 via-white to-sky-50 px-6 py-12 shadow-xl shadow-slate-900/5 sm:px-12 sm:py-16">
           <div
             className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-amber-200/35 blur-3xl"
             aria-hidden="true"
@@ -64,6 +66,7 @@ export const CTABanner: React.FC<CTABannerProps> = ({ title, subtitle }) => {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

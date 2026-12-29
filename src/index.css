@@ -87,6 +87,143 @@
   animation: gentleFloat 5s ease-in-out infinite;
 }
 
+/* Scroll-triggered Reveal System */
+.reveal-base {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.reveal-pop {
+  transform: scale(0.84) translateY(22px);
+}
+
+.reveal-fade-up {
+  transform: translateY(28px);
+}
+
+.reveal-slide-left {
+  transform: translateX(-36px);
+}
+
+.reveal-slide-right {
+  transform: translateX(36px);
+}
+
+.reveal-wheel-in {
+  transform: translateX(-85px) rotate(-22deg) scale(0.78);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.95s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Center-outward spread for Audience cards + subtle lively wiggle */
+.spread-card {
+  opacity: 0;
+  transform: translateX(var(--spread-x, 0px)) translateY(18px) scale(0.68);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.spread-card.is-visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1);
+}
+
+@keyframes softWiggle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-2.5px) rotate(-0.85deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0.85deg);
+  }
+  75% {
+    transform: translateY(-1.5px) rotate(-0.45deg);
+  }
+}
+
+.animate-soft-wiggle {
+  animation: softWiggle 4.2s ease-in-out infinite;
+}
+
+.animate-soft-wiggle:hover {
+  animation-play-state: paused;
+}
+
+/* Sequential subtle flicker/spotlight pulse for the 9 service cards */
+@keyframes serviceFlicker {
+  0%,
+  72%,
+  100% {
+    box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06);
+    filter: brightness(1);
+  }
+  80% {
+    box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.28);
+    filter: brightness(1.03);
+  }
+  86% {
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+    filter: brightness(0.99);
+  }
+  92% {
+    box-shadow: 0 16px 32px -8px rgba(59, 130, 246, 0.24);
+    filter: brightness(1.03);
+  }
+}
+
+.animate-service-flicker {
+  animation: serviceFlicker 5.4s ease-in-out infinite;
+}
+
+.animate-service-flicker:hover {
+  animation-play-state: paused;
+}
+
+/* Orbiting circular notice badge spin & soft ping */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
+}
+
+@keyframes pingSoft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-ping-soft {
+  animation: pingSoft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 .animation-delay-100 {
   animation-delay: 100ms;
 }

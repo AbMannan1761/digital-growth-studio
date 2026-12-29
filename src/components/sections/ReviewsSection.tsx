@@ -3,6 +3,7 @@ import { Quote } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { COMMON_TEXT, REVIEWS } from '../../data/content';
 import { DemoNotice } from '../ui/DemoNotice';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
 export const ReviewsSection: React.FC = () => {
@@ -36,11 +37,9 @@ export const ReviewsSection: React.FC = () => {
         />
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {REVIEWS.map((review) => (
-            <article
-              key={review.id}
-              className="glass-card glass-card-hover flex flex-col justify-between rounded-2xl p-6"
-            >
+          {REVIEWS.map((review, idx) => (
+            <Reveal key={review.id} variant="pop" delay={idx * 110}>
+              <article className="glass-card glass-card-hover flex h-full flex-col justify-between rounded-2xl p-6">
               <div>
                 <div className="mb-4 flex items-center justify-between">
                   <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">
@@ -62,6 +61,7 @@ export const ReviewsSection: React.FC = () => {
                 </span>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
       </div>

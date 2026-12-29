@@ -4,6 +4,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { COMMON_TEXT, PORTFOLIO_ITEMS } from '../../data/content';
 import { Button } from '../ui/Button';
 import { DemoNotice } from '../ui/DemoNotice';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeader } from '../ui/SectionHeader';
 
 const SAMPLE_HEADER_GRADIENTS = [
@@ -19,19 +20,21 @@ export const PortfolioPreview: React.FC = () => {
   return (
     <section className="section-pastel-soft border-y border-slate-200/70 py-18 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow={lang === 'bn' ? 'আমাদের কাজ (নমুনা)' : 'Sample Portfolio'}
-          title={
-            lang === 'bn'
-              ? 'বিভিন্ন ব্যবসার জন্য আমাদের নমুনা কাজের কাঠামো'
-              : 'Sample Project Frameworks Across Industries'
-          }
-          subtitle={
-            lang === 'bn'
-              ? 'কাজ শুরুর আগে আপনি যেন আমাদের পরিকল্পনার মান ও কাজের ধরন বুঝতে পারেন, তাই নিচে নমুনা প্রজেক্ট কাঠামো তুলে ধরা হয়েছে।'
-              : 'Explore clearly labeled sample project structures to see how we approach campaigns, content, branding, and websites.'
-          }
-        />
+        <Reveal variant="pop">
+          <SectionHeader
+            eyebrow={lang === 'bn' ? 'আমাদের কাজ (নমুনা)' : 'Sample Portfolio'}
+            title={
+              lang === 'bn'
+                ? 'বিভিন্ন ব্যবসার জন্য আমাদের নমুনা কাজের কাঠামো'
+                : 'Sample Project Frameworks Across Industries'
+            }
+            subtitle={
+              lang === 'bn'
+                ? 'কাজ শুরুর আগে আপনি যেন আমাদের পরিকল্পনার মান ও কাজের ধরন বুঝতে পারেন, তাই নিচে নমুনা প্রজেক্ট কাঠামো তুলে ধরা হয়েছে।'
+                : 'Explore clearly labeled sample project structures to see how we approach campaigns, content, branding, and websites.'
+            }
+          />
+        </Reveal>
 
         <DemoNotice
           className="mx-auto mt-8 max-w-4xl"
@@ -45,10 +48,8 @@ export const PortfolioPreview: React.FC = () => {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {featured.map((item, i) => (
-            <article
-              key={item.id}
-              className="glass-card glass-card-hover flex flex-col overflow-hidden rounded-2xl"
-            >
+            <Reveal key={item.id} variant="pop" delay={i * 110}>
+              <article className="glass-card glass-card-hover flex h-full flex-col overflow-hidden rounded-2xl">
               {/* Crisp Pastel Visual Header */}
               <div
                 className={`relative border-b border-slate-200/70 bg-gradient-to-br ${
@@ -95,6 +96,7 @@ export const PortfolioPreview: React.FC = () => {
                 </p>
               </div>
             </article>
+            </Reveal>
           ))}
         </div>
 
