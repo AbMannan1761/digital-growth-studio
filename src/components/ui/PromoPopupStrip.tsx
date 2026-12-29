@@ -22,18 +22,18 @@ const PROMO_SLIDES = [
   },
   {
     icon: Sparkles,
-    badge: { bn: 'সরাসরি কথা বলুন', en: 'Direct Consultation' },
+    badge: { bn: 'সরাসরি পরামর্শ ও সার্ভিস', en: 'Direct Consultation' },
     text: {
-      bn: `আপনার ব্যবসার প্রচারণা শুরু করতে সরাসরি যোগাযোগ করুন: ${BRAND_CONFIG.contact.contactPerson.bn} (${BRAND_CONFIG.contact.phoneDisplay.bn})`,
-      en: `Speak directly to launch your digital growth: ${BRAND_CONFIG.contact.contactPerson.en} (${BRAND_CONFIG.contact.phoneDisplay.en})`,
+      bn: 'ব্যবসার ব্র্যান্ডিং, বিজ্ঞাপন ও ডিজিটাল গ্রোথ শুরু করতে সরাসরি কল বা WhatsApp করুন!',
+      en: 'Call or WhatsApp directly to launch your branding, paid ads, and digital growth!',
     },
   },
 ];
 
 /**
- * Attention-grabbing top strip that smoothly pops in, stays readable,
+ * Clean, borderless attention-grabbing top strip that pops in, holds,
  * briefly hides, and pops back in with the next compelling offer.
- * Pauses automatically on hover so customers can click Call or WhatsApp easily.
+ * Phone & WhatsApp sit right beside the enlarged contact person name.
  */
 export const PromoPopupStrip: React.FC = () => {
   const { lang } = useLanguage();
@@ -50,7 +50,6 @@ export const PromoPopupStrip: React.FC = () => {
     let hideTimer: number | undefined;
     let nextTimer: number | undefined;
 
-    // Show for 4.2s -> hide for 0.7s -> pop back in with next slide
     hideTimer = window.setTimeout(() => {
       setIsVisible(false);
       nextTimer = window.setTimeout(() => {
@@ -70,7 +69,7 @@ export const PromoPopupStrip: React.FC = () => {
 
   return (
     <div
-      className="mb-7 min-h-[76px] sm:min-h-[64px]"
+      className="mb-7 min-h-[78px] sm:min-h-[68px]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -83,48 +82,46 @@ export const PromoPopupStrip: React.FC = () => {
             : '-translate-y-2 scale-95 opacity-0 pointer-events-none'
         }`}
       >
-        <div className="lighting-border !rounded-2xl !p-[2.5px]">
-          <div className="flex flex-col items-start justify-between gap-3 rounded-[calc(1rem-2.5px)] bg-gradient-to-r from-white via-emerald-50/60 to-violet-50/70 px-4 py-3 sm:flex-row sm:items-center sm:px-5">
-            <div className="flex items-start gap-3 sm:items-center">
-              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-emerald-500 text-white shadow-md">
-                <span className="animate-ping-soft absolute inset-0 rounded-xl bg-fuchsia-400/50" />
-                <IconComp className="relative h-4.5 w-4.5" aria-hidden="true" />
+        <div className="flex items-start gap-3.5 py-2 sm:items-center">
+          <span className="relative mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-emerald-500 text-white shadow-md sm:mt-0">
+            <span className="animate-ping-soft absolute inset-0 rounded-xl bg-fuchsia-400/50" />
+            <IconComp className="relative h-5 w-5" aria-hidden="true" />
+          </span>
+
+          <div className="text-left">
+            {/* Top row: Badge + Phone/WhatsApp right beside enlarged Name */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="inline-flex items-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-3 py-0.5 text-xs font-bold tracking-wider text-white shadow-2xs">
+                {current.badge[lang]}
               </span>
 
-              <div className="text-left">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                    {current.badge[lang]}
-                  </span>
-                  <span className="text-xs font-bold text-violet-700">
-                    {BRAND_CONFIG.contact.contactPerson[lang]}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm font-bold text-slate-900 sm:text-[15px] leading-snug">
-                  {current.text[lang]}
-                </p>
-              </div>
-            </div>
+              <span className="text-base font-extrabold tracking-[0.04em] text-violet-800 sm:text-lg">
+                {BRAND_CONFIG.contact.contactPerson[lang]}
+              </span>
 
-            {/* Direct Call & WhatsApp Actions */}
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
               <a
                 href={`tel:${BRAND_CONFIG.contact.phoneRaw}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-transform hover:scale-105"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-3.5 py-1 text-xs font-bold tracking-[0.06em] text-white shadow-sm transition-transform hover:scale-105 sm:text-sm"
               >
                 <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{BRAND_CONFIG.contact.phoneDisplay[lang]}</span>
               </a>
+
               <a
                 href={getWhatsAppUrl(lang)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition-transform hover:scale-105 hover:bg-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold tracking-wider text-white shadow-sm transition-transform hover:scale-105 hover:bg-emerald-700"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
             </div>
+
+            {/* Bottom row: Promo text with crisp letter spacing */}
+            <p className="mt-1.5 text-sm font-bold tracking-[0.035em] text-slate-900 sm:text-base leading-relaxed">
+              {current.text[lang]}
+            </p>
           </div>
         </div>
       </div>
