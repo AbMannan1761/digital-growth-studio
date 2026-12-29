@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Phone,
   Send,
+  User,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { DemoNotice } from '../components/ui/DemoNotice';
@@ -492,6 +493,31 @@ export const ContactPage: React.FC = () => {
 
               <ul className="mt-7 space-y-4 border-t border-slate-100 pt-6 text-sm text-slate-600">
                 <li className="flex items-start gap-3">
+                  <User className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs text-slate-500">
+                      {lang === 'bn' ? 'যোগাযোগকারী' : 'Contact Person'}
+                    </p>
+                    <p className="font-bold text-slate-900">
+                      {BRAND_CONFIG.contact.contactPerson[lang]}
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs text-slate-500">
+                      {lang === 'bn' ? 'ফোন / WhatsApp' : 'Phone / WhatsApp'}
+                    </p>
+                    <a
+                      href={`tel:${BRAND_CONFIG.contact.phoneRaw}`}
+                      className="font-bold text-slate-900 hover:text-emerald-700"
+                    >
+                      {BRAND_CONFIG.contact.phoneDisplay[lang]}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
                   <div>
                     <p className="text-xs text-slate-500">{lang === 'bn' ? 'ইমেইল' : 'Email'}</p>
@@ -501,15 +527,6 @@ export const ContactPage: React.FC = () => {
                     >
                       {BRAND_CONFIG.contact.email}
                     </a>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs text-slate-500">{lang === 'bn' ? 'ফোন' : 'Phone'}</p>
-                    <p className="font-semibold text-slate-900">
-                      {BRAND_CONFIG.contact.phoneDisplay[lang]}
-                    </p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">

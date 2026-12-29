@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { COMMON_TEXT, HERO_CONTENT } from '../../data/content';
 import { Button } from '../ui/Button';
+import { PromoPopupStrip } from '../ui/PromoPopupStrip';
 
 const HIGHLIGHT_STYLES = [
   'border-emerald-200/90 bg-gradient-to-br from-emerald-50/90 to-white',
@@ -50,6 +51,9 @@ export const HeroSection: React.FC = () => {
       </svg>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Pop-up / Hide Rotating Promo & Contact Strip */}
+        <PromoPopupStrip />
+
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Copy */}
           <div className="lg:col-span-6 animate-fade-in-up">

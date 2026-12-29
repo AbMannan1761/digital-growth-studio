@@ -18,17 +18,21 @@ export const BRAND_CONFIG = {
     en: 'Complete Digital Services: Websites, Video Ads & Full Ad Solutions',
   },
   contact: {
-    // Replace with real business contact info before going live
-    email: 'hello@abminfotech.example',
-    phoneDisplay: {
-      bn: '+৮৮০ ১XXX-XXXXXX (ডেমো)',
-      en: '+880 1XXX-XXXXXX (Demo)',
+    contactPerson: {
+      bn: 'ইঞ্জিনিয়ার আব্দুল মান্নান',
+      en: 'Engr. Abdul Mannan',
     },
-    // International format without '+' or spaces for wa.me links (replace with real number)
-    whatsappNumber: '8801700000000',
+    email: 'hello@abminfotech.example',
+    phoneRaw: '+8801928571761',
+    phoneDisplay: {
+      bn: '01928571761',
+      en: '01928571761',
+    },
+    // International format without '+' or spaces for wa.me links
+    whatsappNumber: '8801928571761',
     whatsappDefaultMessage: {
-      bn: 'আসসালামু আলাইকুম, আমি ABM Infotech থেকে একটি ফ্রি কনসালটেশন নিতে চাই।',
-      en: 'Hello, I would like to book a free consultation with ABM Infotech.',
+      bn: 'আসসালামু আলাইকুম ইঞ্জিনিয়ার আব্দুল মান্নান ভাই, আমি ABM Infotech থেকে ডিজিটাল সার্ভিস সম্পর্কে জানতে চাই।',
+      en: 'Hello Engr. Abdul Mannan, I would like to inquire about digital services from ABM Infotech.',
     },
     location: {
       bn: 'ঢাকা, বাংলাদেশ (অনলাইন ও অফলাইন সেবা)',

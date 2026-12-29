@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Mail, MapPin, MessageCircle, Phone, TrendingUp } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone, TrendingUp, User } from 'lucide-react';
 import { BRAND_CONFIG, getWhatsAppUrl } from '../../config/brand';
 import { useLanguage } from '../../context/LanguageContext';
 import { COMMON_TEXT, NAV_ITEMS, SERVICES } from '../../data/content';
@@ -87,6 +87,21 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600">
               <li className="flex items-start gap-2.5">
+                <User className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <span className="font-bold text-slate-900">
+                  {BRAND_CONFIG.contact.contactPerson[lang]}
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                <a
+                  href={`tel:${BRAND_CONFIG.contact.phoneRaw}`}
+                  className="font-bold text-slate-900 transition-colors hover:text-emerald-700"
+                >
+                  {BRAND_CONFIG.contact.phoneDisplay[lang]}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
                 <a
                   href={`mailto:${BRAND_CONFIG.contact.email}`}
@@ -94,10 +109,6 @@ export const Footer: React.FC = () => {
                 >
                   {BRAND_CONFIG.contact.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-                <span>{BRAND_CONFIG.contact.phoneDisplay[lang]}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
